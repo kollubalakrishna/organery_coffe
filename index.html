@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orangery – Premium Coffee & Social House</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest': '#1B4332',
+                        'forest-light': '#2D6A4F',
+                        'forest-dark': '#0F2922',
+                        'terra': '#C67D5B',
+                        'terra-light': '#D4956F',
+                        'terra-dark': '#A6634A',
+                        'latte': '#F5F5DC',
+                        'latte-dark': '#E8E5D0',
+                        'latte-light': '#FAF9F2',
+                        'charcoal': '#2C2C2C',
+                        'gold': '#C9A96E',
+                        'gold-light': '#D4B87A',
+                        'gold-dark': '#A8894F',
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            color: #2C2C2C;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        ::selection {
+            background: #C9A96E;
+            color: #1B4332;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F5F5DC;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1B4332;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2D6A4F;
+        }
+
+        /* === HEADER === */
+        .header-glass {
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: all 0.5s ease;
+        }
+
+        .header-glass.scrolled {
+            background: rgba(27, 67, 50, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #C9A96E;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* === GOLD LEAF BUTTON === */
+        .gold-leaf-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #C9A96E, #A8894F);
+            transition: all 0.4s ease;
+        }
+
+        .gold-leaf-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .gold-leaf-btn:hover::before {
+            left: 100%;
+        }
+
+        .gold-leaf-btn:hover {
+            box-shadow: 0 0 40px rgba(201, 169, 110, 0.5), 0 0 80px rgba(201, 169, 110, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* === HERO === */
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1.0);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        .hero-bg-anim {
+            animation: kenBurns 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(2deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(0deg);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-anim-1 {
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero-anim-2 {
+            animation: fadeInUp 1s ease-out 0.55s both;
+        }
+
+        .hero-anim-3 {
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero-anim-4 {
+            animation: fadeInUp 1s ease-out 1.05s both;
+        }
+
+        /* === PARALLAX === */
+        .parallax-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            inset: -20%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        /* === SCROLL REVEAL === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-d1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-d2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-d3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-d4 {
+            transition-delay: 0.4s;
+        }
+
+        /* === CARD LIFT === */
+        .card-lift {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === MASONRY === */
+        .masonry-grid {
+            columns: 3;
+            column-gap: 1.5rem;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                columns: 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .masonry-grid {
+                columns: 1;
+            }
+        }
+
+        /* === PRICE OVERLAY === */
+        .menu-wrap .price-tag {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .menu-wrap:hover .price-tag {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-wrap img {
+            transition: transform 0.5s ease;
+        }
+
+        .menu-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        /* === MOBILE DRAWER === */
+        .drawer-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-panel {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .drawer-panel.active {
+            transform: translateX(0);
+        }
+
+        .drawer-link {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .drawer-panel.active .drawer-link:nth-child(1) {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.15s;
+        }
+
+        .drawer-panel.active .drawer-link:nth-child(2) {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.25s;
+        }
+
+        .drawer-panel.active .drawer-link:nth-child(3) {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.35s;
+        }
+
+        .drawer-panel.active .drawer-link:nth-child(4) {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.45s;
+        }
+
+        .drawer-panel.active .drawer-link:nth-child(5) {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.55s;
+        }
+
+        /* === TESTIMONIALS === */
+        .testimonial-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.9s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-slide.active {
+            opacity: 1;
+        }
+
+        /* === INSTAGRAM === */
+        .insta-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insta-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(27, 67, 50, 0.55);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .insta-item:hover::after {
+            opacity: 1;
+        }
+
+        .insta-item .insta-icon {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+
+        .insta-item:hover .insta-icon {
+            opacity: 1;
+        }
+
+        /* === SOCIAL PULSE === */
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(201, 169, 110, 0);
+            }
+        }
+
+        .social-pulse {
+            animation: pulseGlow 2.5s ease-in-out infinite;
+        }
+
+        /* === PRICING HIGHLIGHT === */
+        .pricing-highlight {
+            border: 2px solid #C9A96E;
+            position: relative;
+        }
+
+        .pricing-highlight::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #C9A96E, #A8894F);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 18px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* === JOURNEY LINK === */
+        .journey-link iconify-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .journey-link:hover iconify-icon {
+            transform: translateX(6px);
+        }
+    </style>
+</head>
+
+<body class="font-body bg-white">
+
+    <!-- ========== HEADER ========== -->
+    <header id="mainHeader" class="header-glass fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-full bg-gold flex items-center justify-center">
+                    <iconify-icon icon="lucide:coffee" class="text-white text-lg"></iconify-icon>
+                </div>
+                <span class="font-display text-xl font-semibold text-white tracking-wide">Orangery</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="#hero"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wide hover:text-gold transition-colors">Home</a>
+                <a href="#story"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wide hover:text-gold transition-colors">Story</a>
+                <a href="#menu"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wide hover:text-gold transition-colors">Menu</a>
+                <a href="#gallery"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wide hover:text-gold transition-colors">Gallery</a>
+                <a href="#events"
+                    class="nav-link text-white/90 text-sm font-medium tracking-wide hover:text-gold transition-colors">Events</a>
+            </nav>
+
+            <!-- CTA + Hamburger -->
+            <div class="flex items-center gap-4">
+                <a href="#events"
+                    class="hidden sm:inline-flex gold-leaf-btn text-white text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-full">
+                    Book a Table
+                </a>
+                <button id="menuToggle" class="lg:hidden text-white p-2" aria-label="Toggle Menu">
+                    <iconify-icon icon="lucide:menu" class="text-2xl"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE DRAWER ========== -->
+    <div id="drawerOverlay" class="drawer-overlay fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm"></div>
+    <div id="drawerPanel" class="drawer-panel fixed top-0 right-0 bottom-0 w-[80%] max-w-sm z-[70] bg-forest-dark">
+        <div class="flex flex-col h-full p-8">
+            <div class="flex justify-between items-center mb-16">
+                <span class="font-display text-xl font-semibold text-gold">Orangery</span>
+                <button id="menuClose" class="text-white/70 hover:text-white transition-colors p-1">
+                    <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6">
+                <a href="#hero"
+                    class="drawer-link font-display text-3xl text-white/90 hover:text-gold transition-colors">Home</a>
+                <a href="#story"
+                    class="drawer-link font-display text-3xl text-white/90 hover:text-gold transition-colors">Story</a>
+                <a href="#menu"
+                    class="drawer-link font-display text-3xl text-white/90 hover:text-gold transition-colors">Menu</a>
+                <a href="#gallery"
+                    class="drawer-link font-display text-3xl text-white/90 hover:text-gold transition-colors">Gallery</a>
+                <a href="#events"
+                    class="drawer-link font-display text-3xl text-white/90 hover:text-gold transition-colors">Events</a>
+            </nav>
+            <div class="mt-auto">
+                <a href="#events"
+                    class="gold-leaf-btn block text-center text-white text-xs font-semibold tracking-widest uppercase px-6 py-4 rounded-full">
+                    Book a Table
+                </a>
+                <div class="flex justify-center gap-5 mt-8">
+                    <a href="#" class="text-white/50 hover:text-gold transition-colors"><iconify-icon
+                            icon="lucide:instagram" class="text-xl"></iconify-icon></a>
+                    <a href="#" class="text-white/50 hover:text-gold transition-colors"><iconify-icon
+                            icon="lucide:message-circle" class="text-xl"></iconify-icon></a>
+                    <a href="#" class="text-white/50 hover:text-gold transition-colors"><iconify-icon
+                            icon="lucide:facebook" class="text-xl"></iconify-icon></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 1: HERO ========== -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0">
+            <img src="hero_background.webp" alt=""
+                class="hero-bg-anim w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-forest-dark/90 via-forest/70 to-forest-dark/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-20">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <!-- Left: Text -->
+                <div>
+                    <div class="hero-anim-1 inline-flex items-center gap-2 mb-6">
+                        <span class="w-8 h-px bg-gold"></span>
+                        <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Premium Coffee
+                            House</span>
+                    </div>
+                    <h1
+                        class="hero-anim-2 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-white leading-[1.1] tracking-tight mb-6">
+                        Brewing Moments,<br>
+                        <span class="text-gold italic font-normal">Cultivating</span> Community
+                    </h1>
+                    <p class="hero-anim-3 text-white/70 text-base sm:text-lg font-light leading-relaxed max-w-lg mb-10">
+                        Experience the art of artisanal coffee and gourmet snacks in the heart of Film Nagar.
+                    </p>
+                    <div class="hero-anim-4 flex flex-wrap gap-4">
+                        <a href="#menu"
+                            class="gold-leaf-btn inline-flex items-center gap-2 text-white text-sm font-semibold tracking-wider uppercase px-8 py-4 rounded-full">
+                            View Our Menu
+                            <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+                        </a>
+                        <a href="#story"
+                            class="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium tracking-wider uppercase px-6 py-4 rounded-full border border-white/20 hover:border-white/40 transition-all">
+                            Our Story
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Floating Image -->
+                <div class="hidden lg:flex justify-center">
+                    <div class="floating relative">
+                        <img src="hero_rightside_image.webp"
+                            alt="Signature high-tea pastry display"
+                            class="w-[420px] xl:w-[480px] h-[540px] xl:h-[620px] object-cover rounded-3xl shadow-2xl">
+                        <div class="absolute -bottom-6 -left-6 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-terra/10 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:star" class="text-terra text-lg"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-charcoal font-semibold text-sm">4.9 Rating</p>
+                                    <p class="text-charcoal/50 text-xs">2,400+ Reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-gold/20 backdrop-blur-sm flex items-center justify-center">
+                            <iconify-icon icon="lucide:coffee" class="text-gold text-2xl"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 hero-anim-4">
+            <span class="text-white/40 text-[10px] tracking-[0.2em] uppercase">Scroll</span>
+            <div class="w-px h-10 bg-gradient-to-b from-gold/60 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2: THE STORY ========== -->
+    <section id="story" class="py-24 lg:py-32 bg-latte-light">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+                <!-- Image with overlap -->
+                <div class="reveal relative">
+                    <div class="relative z-10">
+                        <img src="about_us.webp"
+                            alt="Orangery interior"
+                            class="w-full max-w-md rounded-2xl shadow-xl object-cover aspect-[3/4]">
+                    </div>
+                    <div
+                        class="absolute -bottom-8 -right-8 lg:right-auto lg:-left-8 z-0 w-48 h-48 rounded-2xl bg-terra/10 -rotate-6">
+                    </div>
+                    <div class="absolute top-8 -right-6 z-0 w-32 h-32 rounded-2xl bg-gold/10 rotate-6"></div>
+                </div>
+
+                <!-- Text -->
+                <div>
+                    <div class="reveal">
+                        <span class="inline-flex items-center gap-2 mb-4">
+                            <span class="w-8 h-px bg-terra"></span>
+                            <span class="text-terra text-xs font-semibold tracking-[0.2em] uppercase">Our Story</span>
+                        </span>
+                    </div>
+                    <h2
+                        class="reveal reveal-d1 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal leading-[1.15] tracking-tight mb-6">
+                        Born from a Love of<br><span class="text-terra italic font-normal">Sunlit Spaces</span>
+                    </h2>
+                    <p class="reveal reveal-d2 text-charcoal/70 text-base font-light leading-relaxed mb-5">
+                        The Orangery was born from a simple dream — to create a sanctuary where the warmth of a
+                        sun-drenched conservatory meets the craft of exceptional coffee. Inspired by the grand
+                        orangeries of European estates, we wove together lush greenery, earthy textures, and the aroma
+                        of freshly roasted beans into a space that feels like home.
+                    </p>
+                    <p class="reveal reveal-d3 text-charcoal/70 text-base font-light leading-relaxed mb-8">
+                        Nestled in the vibrant lanes of MRC Colony, Film Nagar, every corner of Orangery tells a story —
+                        from our single-origin pour-overs to our handcrafted pastries that carry the love of
+                        generations.
+                    </p>
+                    <a href="#"
+                        class="reveal reveal-d4 journey-link inline-flex items-center gap-2 text-forest font-semibold text-sm tracking-wide hover:text-terra transition-colors group">
+                        Read Our Journey
+                        <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: SIGNATURE OFFERINGS ========== -->
+    <section id="menu" class="py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="reveal inline-flex items-center gap-2 mb-4 justify-center">
+                    <span class="w-8 h-px bg-gold"></span>
+                    <span class="text-gold-dark text-xs font-semibold tracking-[0.2em] uppercase">What We Offer</span>
+                    <span class="w-8 h-px bg-gold"></span>
+                </span>
+                <h2
+                    class="reveal reveal-d1 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal tracking-tight mb-4">
+                    Signature <span class="text-forest italic font-normal">Offerings</span>
+                </h2>
+                <p class="reveal reveal-d2 text-charcoal/60 text-base font-light leading-relaxed">
+                    Every detail is curated — from bean to cup, from flour to flake.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="reveal card-lift bg-latte-light rounded-2xl p-8 text-center group cursor-default">
+                    <div
+                        class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-forest/5 flex items-center justify-center group-hover:bg-forest group-hover:scale-110 transition-all duration-300">
+                        <iconify-icon icon="lucide:coffee"
+                            class="text-forest text-2xl group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-charcoal mb-3">Specialty Brews</h3>
+                    <p class="text-charcoal/60 text-sm font-light leading-relaxed">Single-origin pour-overs, cold brews,
+                        and signature lattes crafted by expert baristas.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal reveal-d1 card-lift bg-latte-light rounded-2xl p-8 text-center group cursor-default">
+                    <div
+                        class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-terra/5 flex items-center justify-center group-hover:bg-terra group-hover:scale-110 transition-all duration-300">
+                        <iconify-icon icon="lucide:croissant"
+                            class="text-terra text-2xl group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-charcoal mb-3">Gourmet Pastries</h3>
+                    <p class="text-charcoal/60 text-sm font-light leading-relaxed">Handcrafted croissants, tarts, and
+                        cakes baked fresh every morning in-house.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="reveal reveal-d2 card-lift bg-latte-light rounded-2xl p-8 text-center group cursor-default">
+                    <div
+                        class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 flex items-center justify-center group-hover:bg-gold group-hover:scale-110 transition-all duration-300">
+                        <iconify-icon icon="lucide:party-popper"
+                            class="text-gold-dark text-2xl group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-charcoal mb-3">Event Catering</h3>
+                    <p class="text-charcoal/60 text-sm font-light leading-relaxed">Wedding coffee bars, corporate
+                        events, and bespoke celebration setups.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="reveal reveal-d3 card-lift bg-latte-light rounded-2xl p-8 text-center group cursor-default">
+                    <div
+                        class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-forest-light/5 flex items-center justify-center group-hover:bg-forest-light group-hover:scale-110 transition-all duration-300">
+                        <iconify-icon icon="lucide:laptop"
+                            class="text-forest-light text-2xl group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-lg font-semibold text-charcoal mb-3">Private Workspaces</h3>
+                    <p class="text-charcoal/60 text-sm font-light leading-relaxed">Quiet corners with high-speed Wi-Fi,
+                        perfect for focused work or creative sessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: VISUAL MENU ========== -->
+    <section id="gallery" class="py-24 lg:py-32 bg-latte">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="reveal inline-flex items-center gap-2 mb-4 justify-center">
+                    <span class="w-8 h-px bg-terra"></span>
+                    <span class="text-terra text-xs font-semibold tracking-[0.2em] uppercase">The Menu</span>
+                    <span class="w-8 h-px bg-terra"></span>
+                </span>
+                <h2
+                    class="reveal reveal-d1 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal tracking-tight mb-4">
+                    A Visual <span class="text-terra italic font-normal">Feast</span>
+                </h2>
+                <p class="reveal reveal-d2 text-charcoal/60 text-base font-light leading-relaxed">
+                    Crafted with passion, plated with purpose.
+                </p>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="masonry-grid">
+                <!-- Item 1 -->
+                <div class="reveal masonry-item menu-wrap relative rounded-2xl overflow-hidden cursor-pointer group">
+                    <img src="samosa.webp" alt="Signature Espresso"
+                        class="w-full block">
+                    <!-- <div
+                        class="price-tag absolute bottom-4 right-4 bg-forest/90 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full">
+                        ₹249
+                    </div>
+                    <div class="price-tag absolute bottom-4 left-4 text-white/90 text-xs font-medium tracking-wide">
+                        Signature Espresso
+                    </div> -->
+                </div>
+
+                <!-- Item 2 -->
+                <div
+                    class="reveal reveal-d1 masonry-item menu-wrap relative rounded-2xl overflow-hidden cursor-pointer group">
+                    <img src="tea_image.webp" alt="Avocado Toast"
+                        class="w-full block">
+                    <!-- <div
+                        class="price-tag absolute bottom-4 right-4 bg-forest/90 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full">
+                        ₹349
+                    </div>
+                    <div class="price-tag absolute bottom-4 left-4 text-white/90 text-xs font-medium tracking-wide">
+                        Avocado Toast
+                    </div> -->
+                </div>
+
+                <!-- Item 3 -->
+                <div
+                    class="reveal reveal-d2 masonry-item menu-wrap relative rounded-2xl overflow-hidden cursor-pointer group">
+                    <img src="mojoto.webp" alt="Rose Latte"
+                        class="w-full block">
+                    <!-- <div
+                        class="price-tag absolute bottom-4 right-4 bg-forest/90 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full">
+                        ₹329
+                    </div>
+                    <div class="price-tag absolute bottom-4 left-4 text-white/90 text-xs font-medium tracking-wide">
+                        Rose Cardamom Latte
+                    </div> -->
+                </div>
+
+                <!-- Item 4 -->
+                <div class="reveal masonry-item menu-wrap relative rounded-2xl overflow-hidden cursor-pointer group">
+                    <img src="desserts.webp" alt="Butter Croissant"
+                        class="w-full block">
+                    <!-- <div
+                        class="price-tag absolute bottom-4 right-4 bg-forest/90 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full">
+                        ₹199
+                    </div>
+                    <div class="price-tag absolute bottom-4 left-4 text-white/90 text-xs font-medium tracking-wide">
+                        Butter Croissant
+                    </div> -->
+                </div>
+
+                <!-- Item 5 -->
+                <div
+                    class="reveal reveal-d1 masonry-item menu-wrap relative rounded-2xl overflow-hidden cursor-pointer group">
+                    <img src="cookies.webp" alt="Cold Brew"
+                        class="w-full block">
+                    <!-- <div
+                        class="price-tag absolute bottom-4 right-4 bg-forest/90 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full">
+                        ₹299
+                    </div>
+                    <div class="price-tag absolute bottom-4 left-4 text-white/90 text-xs font-medium tracking-wide">
+                        Nitro Cold Brew
+                    </div> -->
+                </div>
+
+                <!-- Item 6 -->
+                <div
+                    class="reveal reveal-d2 masonry-item menu-wrap relative rounded-2xl overflow-hidden cursor-pointer group">
+                    <img src="cocktail.webp" alt="Berry Tart"
+                        class="w-full block">
+                    <!-- <div
+                        class="price-tag absolute bottom-4 right-4 bg-forest/90 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full">
+                        ₹279
+                    </div>
+                    <div class="price-tag absolute bottom-4 left-4 text-white/90 text-xs font-medium tracking-wide">
+                        Seasonal Berry Tart
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: EVENTS & WEDDINGS ========== -->
+    <section id="events" class="py-24 lg:py-32 bg-forest relative overflow-hidden">
+        <!-- Parallax BG -->
+        <div class="parallax-bg opacity-10" data-speed="0.2"
+            style="background-image: url('https://picsum.photos/seed/coffee-texture-dark/1920/1080.jpg')"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="reveal inline-flex items-center gap-2 mb-4 justify-center">
+                    <span class="w-8 h-px bg-gold"></span>
+                    <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">Orangery for Events</span>
+                    <span class="w-8 h-px bg-gold"></span>
+                </span>
+                <h2
+                    class="reveal reveal-d1 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight mb-4">
+                    Celebrate in <span class="text-gold italic font-normal">Style</span>
+                </h2>
+                <p class="reveal reveal-d2 text-white/60 text-base font-light leading-relaxed">
+                    From intimate gatherings to grand celebrations, we curate unforgettable experiences.
+                </p>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Tier 1 -->
+                <div
+                    class="reveal card-lift bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 lg:p-10">
+                    <div class="w-12 h-12 rounded-xl bg-terra/20 flex items-center justify-center mb-6">
+                        <iconify-icon icon="lucide:users" class="text-terra-light text-xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-white mb-2">Intimate Gatherings</h3>
+                    <p class="text-white/50 text-sm font-light mb-6">Perfect for birthdays, baby showers, and close-knit
+                        celebrations.</p>
+                    <div class="mb-6">
+                        <span class="text-gold font-display text-4xl font-semibold">₹15,000</span>
+                        <span class="text-white/40 text-sm ml-1">onwards</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Up to 30 guests
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Curated coffee & pastry menu
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Ambient décor setup
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            2-hour private seating
+                        </li>
+                    </ul>
+                    <a href="#"
+                        class="block text-center border border-gold/40 hover:bg-gold hover:text-forest text-gold text-xs font-semibold tracking-widest uppercase py-3.5 rounded-full transition-all duration-300">
+                        Enquire Now
+                    </a>
+                </div>
+
+                <!-- Tier 2: Highlighted -->
+                <div
+                    class="reveal reveal-d1 card-lift pricing-highlight bg-white/10 backdrop-blur-sm rounded-2xl p-8 lg:p-10 md:-mt-4 md:mb-[-16px]">
+                    <div class="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center mb-6">
+                        <iconify-icon icon="lucide:heart" class="text-gold text-xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-white mb-2">Wedding Coffee Bars</h3>
+                    <p class="text-white/50 text-sm font-light mb-6">Signature barista stations for your most special
+                        day.</p>
+                    <div class="mb-6">
+                        <span class="text-gold font-display text-4xl font-semibold">₹45,000</span>
+                        <span class="text-white/40 text-sm ml-1">onwards</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Up to 200 guests
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Live signature barista station
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Custom menu & theme décor
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Dedicated event coordinator
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Complimentary tasting session
+                        </li>
+                    </ul>
+                    <a href="#"
+                        class="gold-leaf-btn block text-center text-white text-xs font-semibold tracking-widest uppercase py-3.5 rounded-full">
+                        Enquire Now
+                    </a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div
+                    class="reveal reveal-d2 card-lift bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 lg:p-10">
+                    <div class="w-12 h-12 rounded-xl bg-forest-light/20 flex items-center justify-center mb-6">
+                        <iconify-icon icon="lucide:briefcase" class="text-forest-light text-xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-white mb-2">Corporate Mixers</h3>
+                    <p class="text-white/50 text-sm font-light mb-6">Professional setups that impress clients and teams
+                        alike.</p>
+                    <div class="mb-6">
+                        <span class="text-gold font-display text-4xl font-semibold">₹25,000</span>
+                        <span class="text-white/40 text-sm ml-1">onwards</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Up to 80 guests
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Professional setup & branding
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            AV equipment included
+                        </li>
+                        <li class="flex items-center gap-3 text-white/70 text-sm">
+                            <iconify-icon icon="lucide:check" class="text-gold text-base flex-shrink-0"></iconify-icon>
+                            Custom catering packages
+                        </li>
+                    </ul>
+                    <a href="#"
+                        class="block text-center border border-gold/40 hover:bg-gold hover:text-forest text-gold text-xs font-semibold tracking-widest uppercase py-3.5 rounded-full transition-all duration-300">
+                        Enquire Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: TESTIMONIALS ========== -->
+    <section id="testimonials" class="py-24 lg:py-32 bg-latte-light overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="reveal inline-flex items-center gap-2 mb-4 justify-center">
+                    <span class="w-8 h-px bg-gold"></span>
+                    <span class="text-gold-dark text-xs font-semibold tracking-[0.2em] uppercase">Guest Book</span>
+                    <span class="w-8 h-px bg-gold"></span>
+                </span>
+                <h2
+                    class="reveal reveal-d1 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal tracking-tight mb-4">
+                    Words from Our <span class="text-gold-dark italic font-normal">Guests</span>
+                </h2>
+            </div>
+
+            <!-- Carousel -->
+            <div class="reveal reveal-d2 relative max-w-3xl mx-auto h-[280px] sm:h-[240px]">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide active" data-index="0">
+                    <div class="text-center px-4">
+                        <iconify-icon icon="lucide:quote" class="text-gold text-4xl mb-6"></iconify-icon>
+                        <p class="font-display text-xl sm:text-2xl text-charcoal/80 italic leading-relaxed mb-8">
+                            "Orangery transformed our wedding reception. The coffee bar was the highlight of the evening
+                            — our guests are still talking about it!"
+                        </p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://picsum.photos/seed/avatar-priya/80/80.jpg" alt="Priya Sharma"
+                                class="w-12 h-12 rounded-full object-cover ring-2 ring-gold/30">
+                            <div class="text-left">
+                                <p class="font-semibold text-charcoal text-sm">Priya Sharma</p>
+                                <p class="text-charcoal/50 text-xs">Wedding Reception</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="testimonial-slide" data-index="1">
+                    <div class="text-center px-4">
+                        <iconify-icon icon="lucide:quote" class="text-gold text-4xl mb-6"></iconify-icon>
+                        <p class="font-display text-xl sm:text-2xl text-charcoal/80 italic leading-relaxed mb-8">
+                            "My go-to workspace in Film Nagar. The espresso is world-class and the ambiance makes every
+                            work session feel like a retreat."
+                        </p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://picsum.photos/seed/avatar-arjun/80/80.jpg" alt="Arjun Reddy"
+                                class="w-12 h-12 rounded-full object-cover ring-2 ring-gold/30">
+                            <div class="text-left">
+                                <p class="font-semibold text-charcoal text-sm">Arjun Reddy</p>
+                                <p class="text-charcoal/50 text-xs">Regular Guest</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="testimonial-slide" data-index="2">
+                    <div class="text-center px-4">
+                        <iconify-icon icon="lucide:quote" class="text-gold text-4xl mb-6"></iconify-icon>
+                        <p class="font-display text-xl sm:text-2xl text-charcoal/80 italic leading-relaxed mb-8">
+                            "We hosted our anniversary here and it was magical. The high-tea pastry setup was absolutely
+                            divine — perfection on a plate."
+                        </p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://picsum.photos/seed/avatar-meena/80/80.jpg" alt="Meena Kapoor"
+                                class="w-12 h-12 rounded-full object-cover ring-2 ring-gold/30">
+                            <div class="text-left">
+                                <p class="font-semibold text-charcoal text-sm">Meena Kapoor</p>
+                                <p class="text-charcoal/50 text-xs">Anniversary Celebration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="testimonial-slide" data-index="3">
+                    <div class="text-center px-4">
+                        <iconify-icon icon="lucide:quote" class="text-gold text-4xl mb-6"></iconify-icon>
+                        <p class="font-display text-xl sm:text-2xl text-charcoal/80 italic leading-relaxed mb-8">
+                            "Best corporate mixer venue in Hyderabad. Professional service with a warm touch — our
+                            clients were thoroughly impressed."
+                        </p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://picsum.photos/seed/avatar-rohan/80/80.jpg" alt="Rohan Das"
+                                class="w-12 h-12 rounded-full object-cover ring-2 ring-gold/30">
+                            <div class="text-left">
+                                <p class="font-semibold text-charcoal text-sm">Rohan Das</p>
+                                <p class="text-charcoal/50 text-xs">Corporate Event</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="testimonial-slide" data-index="4">
+                    <div class="text-center px-4">
+                        <iconify-icon icon="lucide:quote" class="text-gold text-4xl mb-6"></iconify-icon>
+                        <p class="font-display text-xl sm:text-2xl text-charcoal/80 italic leading-relaxed mb-8">
+                            "Every visit feels like a retreat. The rose cardamom latte paired with their seasonal tart
+                            is an experience I keep coming back for."
+                        </p>
+                        <div class="flex items-center justify-center gap-4">
+                            <img src="https://picsum.photos/seed/avatar-ananya/80/80.jpg" alt="Ananya Iyer"
+                                class="w-12 h-12 rounded-full object-cover ring-2 ring-gold/30">
+                            <div class="text-left">
+                                <p class="font-semibold text-charcoal text-sm">Ananya Iyer</p>
+                                <p class="text-charcoal/50 text-xs">Coffee Enthusiast</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div class="flex justify-center gap-3 mt-8">
+                <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-gold transition-all duration-300"
+                    data-dot="0"></button>
+                <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-gold/30 transition-all duration-300"
+                    data-dot="1"></button>
+                <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-gold/30 transition-all duration-300"
+                    data-dot="2"></button>
+                <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-gold/30 transition-all duration-300"
+                    data-dot="3"></button>
+                <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-gold/30 transition-all duration-300"
+                    data-dot="4"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7: INSTAGRAM GRID ========== -->
+    <section id="instagram" class="py-24 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-10">
+            <div class="text-center">
+                <span class="reveal inline-flex items-center gap-2 mb-4 justify-center">
+                    <span class="w-8 h-px bg-terra"></span>
+                    <span class="text-terra text-xs font-semibold tracking-[0.2em] uppercase">Follow the Vibe</span>
+                    <span class="w-8 h-px bg-terra"></span>
+                </span>
+                <h2
+                    class="reveal reveal-d1 font-display text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight mb-2">
+                    <span class="text-terra italic font-normal">@orangery.hyderabad</span>
+                </h2>
+            </div>
+        </div>
+
+        <!-- Edge-to-edge grid (breaks out of container) -->
+        <div class="grid grid-cols-2 md:grid-cols-4">
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="cocktail.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="cookies.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="desserts.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="mojoto.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="samosa.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="samosa_ind.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="hero_rightside_image.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+            <div class="insta-item aspect-square overflow-hidden">
+                <img src="hero_background.webp" alt=""
+                    class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                <div class="insta-icon absolute inset-0 flex items-center justify-center">
+                    <iconify-icon icon="lucide:instagram" class="text-white text-3xl"></iconify-icon>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8: FOOTER ========== -->
+    <footer class="bg-forest-dark pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pb-16 border-b border-white/10">
+                <!-- Col 1: Logo & Bio -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-5">
+                        <div class="w-9 h-9 rounded-full bg-gold flex items-center justify-center">
+                            <iconify-icon icon="lucide:coffee" class="text-white text-lg"></iconify-icon>
+                        </div>
+                        <span class="font-display text-xl font-semibold text-white tracking-wide">Orangery</span>
+                    </div>
+                    <p class="text-white/50 text-sm font-light leading-relaxed mb-6">
+                        A premium coffee house and social space in the heart of Film Nagar, where artisanal brews meet
+                        earthy luxury.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold/20 flex items-center justify-center transition-colors">
+                            <iconify-icon icon="lucide:instagram"
+                                class="text-white/60 hover:text-gold text-sm"></iconify-icon>
+                        </a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold/20 flex items-center justify-center transition-colors">
+                            <iconify-icon icon="lucide:message-circle"
+                                class="text-white/60 hover:text-gold text-sm"></iconify-icon>
+                        </a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold/20 flex items-center justify-center transition-colors">
+                            <iconify-icon icon="lucide:facebook"
+                                class="text-white/60 hover:text-gold text-sm"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm tracking-wider uppercase mb-5">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#hero"
+                                class="text-white/50 hover:text-gold text-sm font-light transition-colors">Home</a></li>
+                        <li><a href="#story"
+                                class="text-white/50 hover:text-gold text-sm font-light transition-colors">Our Story</a>
+                        </li>
+                        <li><a href="#menu"
+                                class="text-white/50 hover:text-gold text-sm font-light transition-colors">Menu</a></li>
+                        <li><a href="#gallery"
+                                class="text-white/50 hover:text-gold text-sm font-light transition-colors">Gallery</a>
+                        </li>
+                        <li><a href="#events"
+                                class="text-white/50 hover:text-gold text-sm font-light transition-colors">Events</a>
+                        </li>
+                        <li><a href="#testimonials"
+                                class="text-white/50 hover:text-gold text-sm font-light transition-colors">Reviews</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm tracking-wider uppercase mb-5">Visit Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:map-pin"
+                                class="text-gold text-base mt-0.5 flex-shrink-0"></iconify-icon>
+                            <span class="text-white/50 text-sm font-light leading-relaxed">CC86+2CF, MRC Colony,<br>Film
+                                Nagar, Hyderabad</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:clock"
+                                class="text-gold text-base mt-0.5 flex-shrink-0"></iconify-icon>
+                            <span class="text-white/50 text-sm font-light">Mon–Sun: 7:00 AM – 11:00 PM</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:phone"
+                                class="text-gold text-base mt-0.5 flex-shrink-0"></iconify-icon>
+                            <span class="text-white/50 text-sm font-light">+91 98765 43210</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:mail"
+                                class="text-gold text-base mt-0.5 flex-shrink-0"></iconify-icon>
+                            <span class="text-white/50 text-sm font-light">hello@orangery.in</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Newsletter -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm tracking-wider uppercase mb-5">Join the Club</h4>
+                    <p class="text-white/50 text-sm font-light leading-relaxed mb-5">
+                        Get exclusive offers, new menu drops, and event invites straight to your inbox.
+                    </p>
+                    <form id="newsletterForm" class="flex flex-col gap-3" onsubmit="return false;">
+                        <input type="email" id="newsletterEmail" placeholder="Your email address"
+                            class="w-full bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm px-4 py-3 rounded-lg focus:outline-none focus:border-gold/50 transition-colors">
+                        <button type="submit" id="newsletterBtn"
+                            class="gold-leaf-btn text-white text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-lg">
+                            Join the Club
+                        </button>
+                        <p id="newsletterMsg" class="text-xs hidden"></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8">
+                <p class="text-white/30 text-xs font-light">© 2026 Orangery Coffee & Social House. All rights reserved. Developed By <a href="https://techyora.in/" style="color: orange;"> Techyora </a>
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-white/30 hover:text-white/60 text-xs font-light transition-colors">Privacy
+                        Policy</a>
+                    <a href="#" class="text-white/30 hover:text-white/60 text-xs font-light transition-colors">Terms of
+                        Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== FLOATING SOCIAL ICONS ========== -->
+    <div class="fixed bottom-8 right-6 z-40 flex flex-col gap-3">
+        <a href="#"
+            class="social-pulse w-11 h-11 rounded-full bg-forest flex items-center justify-center shadow-lg hover:bg-forest-light transition-colors"
+            style="animation-delay: 0s">
+            <iconify-icon icon="lucide:instagram" class="text-white text-lg"></iconify-icon>
+        </a>
+        <a href="#"
+            class="social-pulse w-11 h-11 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg hover:brightness-110 transition-all"
+            style="animation-delay: 0.4s">
+            <iconify-icon icon="lucide:message-circle" class="text-white text-lg"></iconify-icon>
+        </a>
+        <a href="#"
+            class="social-pulse w-11 h-11 rounded-full bg-[#1877F2] flex items-center justify-center shadow-lg hover:brightness-110 transition-all"
+            style="animation-delay: 0.8s">
+            <iconify-icon icon="lucide:facebook" class="text-white text-lg"></iconify-icon>
+        </a>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // === HEADER SCROLL EFFECT ===
+        const header = document.getElementById('mainHeader');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 60) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            lastScroll = scrollY;
+        }, { passive: true });
+
+        // === MOBILE DRAWER ===
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerPanel = document.getElementById('drawerPanel');
+        const drawerLinks = drawerPanel.querySelectorAll('a');
+
+        function openDrawer() {
+            drawerOverlay.classList.add('active');
+            drawerPanel.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            drawerOverlay.classList.remove('active');
+            drawerPanel.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openDrawer);
+        menuClose.addEventListener('click', closeDrawer);
+        drawerOverlay.addEventListener('click', closeDrawer);
+        drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+        // === SCROLL REVEAL (IntersectionObserver) ===
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // === PARALLAX ===
+        const parallaxBgs = document.querySelectorAll('.parallax-bg');
+
+        function updateParallax() {
+            parallaxBgs.forEach(el => {
+                const rect = el.parentElement.getBoundingClientRect();
+                const speed = parseFloat(el.dataset.speed) || 0.2;
+                const offset = rect.top * speed;
+                el.style.transform = `translateY(${offset}px)`;
+            });
+        }
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // === TESTIMONIAL CAROUSEL ===
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        let autoAdvance;
+
+        function goToSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => { d.classList.remove('bg-gold'); d.classList.add('bg-gold/30'); });
+
+            slides[index].classList.add('active');
+            dots[index].classList.remove('bg-gold/30');
+            dots[index].classList.add('bg-gold');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            goToSlide((currentSlide + 1) % slides.length);
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const idx = parseInt(dot.dataset.dot);
+                goToSlide(idx);
+                resetAutoAdvance();
+            });
+        });
+
+        function resetAutoAdvance() {
+            clearInterval(autoAdvance);
+            autoAdvance = setInterval(nextSlide, 5000);
+        }
+
+        autoAdvance = setInterval(nextSlide, 5000);
+
+        // === NEWSLETTER ===
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterEmail = document.getElementById('newsletterEmail');
+        const newsletterBtn = document.getElementById('newsletterBtn');
+        const newsletterMsg = document.getElementById('newsletterMsg');
+
+        newsletterBtn.addEventListener('click', () => {
+            const email = newsletterEmail.value.trim();
+            if (!email || !email.includes('@') || !email.includes('.')) {
+                newsletterMsg.textContent = 'Please enter a valid email address.';
+                newsletterMsg.className = 'text-xs text-terra-light';
+                newsletterMsg.classList.remove('hidden');
+                return;
+            }
+
+            newsletterBtn.textContent = 'Joining...';
+            newsletterBtn.disabled = true;
+
+            setTimeout(() => {
+                newsletterMsg.textContent = 'Welcome to the club! Check your inbox ☕';
+                newsletterMsg.className = 'text-xs text-gold';
+                newsletterMsg.classList.remove('hidden');
+                newsletterBtn.textContent = 'Joined ✓';
+                newsletterEmail.value = '';
+
+                setTimeout(() => {
+                    newsletterBtn.textContent = 'Join the Club';
+                    newsletterBtn.disabled = false;
+                    newsletterMsg.classList.add('hidden');
+                }, 4000);
+            }, 1200);
+        });
+
+        // === SMOOTH SCROLL FOR NAV LINKS ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
